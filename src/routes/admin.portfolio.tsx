@@ -49,7 +49,7 @@ function AdminPortfolio() {
               const item: PortfolioItem = {
                 id: `PF-${Date.now()}`,
                 title: "New project",
-                category: portfolioCategories[0],
+                category: portfolioCategories[0] ?? "Lifestyle Footwear",
                 description: "",
                 image: "sneaker",
                 published: false,

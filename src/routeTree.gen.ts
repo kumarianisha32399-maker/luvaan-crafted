@@ -28,6 +28,7 @@ import { Route as AdminHomepageRouteImport } from './routes/admin.homepage'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminManufacturingRouteImport } from './routes/admin.manufacturing'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminPortfolioRouteImport } from './routes/admin.portfolio'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 
@@ -126,6 +127,11 @@ const AdminOrdersRoute = AdminOrdersRouteImport.update({
   path: '/admin/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminPortfolioRoute = AdminPortfolioRouteImport.update({
+  id: '/admin/portfolio',
+  path: '/admin/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminProductsRoute = AdminProductsRouteImport.update({
   id: '/admin/products',
   path: '/admin/products',
@@ -157,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/manufacturing': typeof AdminManufacturingRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/portfolio': typeof AdminPortfolioRoute
   '/admin/products': typeof AdminProductsRoute
   '/product/$id': typeof ProductIdRoute
 }
@@ -180,6 +187,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/manufacturing': typeof AdminManufacturingRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/portfolio': typeof AdminPortfolioRoute
   '/admin/products': typeof AdminProductsRoute
   '/product/$id': typeof ProductIdRoute
 }
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/admin/manufacturing': typeof AdminManufacturingRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/portfolio': typeof AdminPortfolioRoute
   '/admin/products': typeof AdminProductsRoute
   '/product/$id': typeof ProductIdRoute
 }
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/manufacturing'
     | '/admin/orders'
+    | '/admin/portfolio'
     | '/admin/products'
     | '/product/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/manufacturing'
     | '/admin/orders'
+    | '/admin/portfolio'
     | '/admin/products'
     | '/product/$id'
   id:
@@ -275,6 +286,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/manufacturing'
     | '/admin/orders'
+    | '/admin/portfolio'
     | '/admin/products'
     | '/product/$id'
   fileRoutesById: FileRoutesById
@@ -299,6 +311,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminManufacturingRoute: typeof AdminManufacturingRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminPortfolioRoute: typeof AdminPortfolioRoute
   AdminProductsRoute: typeof AdminProductsRoute
   ProductIdRoute: typeof ProductIdRoute
 }
@@ -438,6 +451,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/portfolio': {
+      id: '/admin/portfolio'
+      path: '/admin/portfolio'
+      fullPath: '/admin/portfolio'
+      preLoaderRoute: typeof AdminPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/products': {
       id: '/admin/products'
       path: '/admin/products'
@@ -475,6 +495,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   AdminManufacturingRoute: AdminManufacturingRoute,
   AdminOrdersRoute: AdminOrdersRoute,
+  AdminPortfolioRoute: AdminPortfolioRoute,
   AdminProductsRoute: AdminProductsRoute,
   ProductIdRoute: ProductIdRoute,
 }
